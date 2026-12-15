@@ -1,0 +1,48 @@
+# Weekly dashboard: run risk score v3.4, rebuild docs/, publish it to GitHub Pages.
+# Publishing uses actions/deploy-pages (Settings > Pages > Source: "GitHub Actions"). Nothing is committed back:
+# a push made with GITHUB_TOKEN would not trigger a branch-based Pages build. See DASHBOARD_README.md.
+name: Weekly dashboard
+
+on:
+  schedule:
+    - cron: "30 22 * * 5"      # Friday 22:30 UTC = 17:30 New York in winter, 18:30 in summer
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build docs/ from live data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python site_build.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
