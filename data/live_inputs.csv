@@ -1,0 +1,41 @@
+# live_inputs.csv - manual weekly inputs for the Live tier of risk score v3.4. Lines starting with # are ignored.
+# Do not use the # character inside a field.
+# One row per input per week. Columns:
+#   week       Friday the row is for (YYYY-MM-DD). Must be a Friday.
+#   input_id   one of: L1 L2 L4 L5 L6 L7 L8 L10 L11 L13 L14 L15 L16
+#   value      number in the unit below
+#   published  date the number became public (YYYY-MM-DD). Must be on or before `week` (no look-ahead).
+#   source     where you took it from
+#   note       free text. "example..." rows are ignored. To fix a typo, add a second row with the same week and
+#              input_id, the right value, the ORIGINAL published date, and a note starting "correction:".
+# Inputs (anchors are in riskscore_v3.py and PREREGISTRATION.md). Max age is measured from `published`.
+#   L1   CME FedWatch: market-implied change in the policy rate by the meeting ~6 months ahead, in bp
+#        (sum of probability x move over the outcomes; a cut is negative). Weekly. Added to Credit & rates, half weight. Max age 10 days.
+#   L2   S&P 500 forward 12-month P/E (e.g. FactSet Earnings Insight). Weekly. CONTEXT ONLY: the script shows
+#        100/P/E minus the 10y TIPS yield and its score; it never enters the timing score. Max age 10 days.
+#   L4   ICE BofA US High Yield OAS in BASIS POINTS (FRED BAMLH0A0HYM2 shows percent: 3.63 -> 363). Replaces E1. Max age 10 days.
+#   L5   L4 this week minus L4 13 weeks earlier, in bp. Replaces E2. Max age 10 days.
+#   L6   ISM manufacturing PMI (first business day of the month). Replaces C1. Max age 40 days.
+#   L7   ISM services PMI (third business day). Added to Growth & labor, half weight. Max age 40 days.
+#   L8   NFIB Small Business Optimism Index (second Tuesday). Added to Growth & labor, half weight. Max age 40 days.
+#   L10  AAII bull minus bear, 4-week average, percentage points. Replaces G2 (or is added if you have no AAII CSV). Max age 10 days.
+#   L11  Prime-broker hedge-fund NET leverage percentile (0-100, as your broker reports it). Added, half weight. Max age 40 days.
+#   L13  BofA Global Fund Manager Survey cash level (%). Added, half weight. Max age 40 days.
+#   L14  Cboe total put/call ratio, 10-day average. Added, half weight. Max age 10 days.
+#   L15  % of S&P 500 stocks above their 200-day average (e.g. index S5TH). Added to Technicals, half weight. Max age 10 days.
+#   L16  NYSE new 52-week highs minus new lows, 10-day average (count). Added to Technicals, half weight. Max age 10 days.
+# Inputs whose pillar was not selected in-sample are ignored. L10, L11, L13 and L14 score away from 5 only at the tails.
+week,input_id,value,published,source,note
+2026-12-18,L1,-15,2026-12-18,CME FedWatch,example - replace with real data
+2026-12-18,L2,21.0,2026-12-17,FactSet Earnings Insight,example - replace with real data
+2026-12-18,L4,363,2026-12-17,FRED BAMLH0A0HYM2,example - replace with real data
+2026-12-18,L5,40,2026-12-17,computed from L4,example - replace with real data
+2026-12-18,L6,48.5,2026-12-01,ISM,example - replace with real data
+2026-12-18,L7,52.0,2026-12-03,ISM,example - replace with real data
+2026-12-18,L8,95.0,2026-12-08,NFIB,example - replace with real data
+2026-12-18,L10,-8,2026-12-17,AAII,example - replace with real data
+2026-12-18,L11,60,2026-12-12,prime broker,example - replace with real data
+2026-12-18,L13,3.6,2026-12-16,BofA FMS,example - replace with real data
+2026-12-18,L14,0.90,2026-12-18,Cboe,example - replace with real data
+2026-12-18,L15,55,2026-12-18,S5TH,example - replace with real data
+2026-12-18,L16,40,2026-12-18,WSJ market data,example - replace with real data
