@@ -506,6 +506,10 @@ def write_docs(docs, payloads, out, key):
                 f.write(DOC_PAGE.format(title=title, raw=stem + ".md", body=body))
         check_public(tmp, payloads["latest.json"], key)
         shutil.copytree(tmp, docs, dirs_exist_ok=True)
+    page = os.path.join(ROOT, "docs")
+    if os.path.realpath(docs) != os.path.realpath(page):      # another folder needs the hand-written page as well
+        shutil.copyfile(os.path.join(page, "index.html"), os.path.join(docs, "index.html"))
+        shutil.copytree(os.path.join(page, "assets"), os.path.join(docs, "assets"), dirs_exist_ok=True)
     for d, _, files in os.walk(docs):               # the temporary folder is private; Pages needs world-readable files
         os.chmod(d, 0o755)
         for f in files:
