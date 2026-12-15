@@ -1,0 +1,29 @@
+{
+  "tilt_enabled": false,
+  "overrides_in_use": [
+    "O1"
+  ],
+  "trusted_pillars": [
+    "Inflation"
+  ],
+  "untrusted_selected_pillars": [
+    "Credit & rates"
+  ],
+  "candidates_next_version": [],
+  "valuation_context_credible": true,
+  "status": "VALID",
+  "mode": "full",
+  "gate_sha256": "ecc5dff5837f32a7836d8cb25d21c47dc0994eeb0f7e6b69775656a51e415b3e",
+  "decided_utc": "2026-12-15T16:36:15+00:00",
+  "selection": {
+    "selected_pillars": [
+      "Inflation",
+      "Credit & rates"
+    ],
+    "momentum": false,
+    "overrides": [
+      "O1"
+    ],
+    "none_selected": false
+  }
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly macro risk dashboard</title>
+<meta name="description" content="Weekly risk-on / risk-off reading of US macro, credit, technical and positioning data. Monitor only; not investment advice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12a7 7 0 0 1 14 0' fill='none' stroke='%23257de0' stroke-width='3'/%3E%3C/svg%3E">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Weekly macro risk dashboard</h1>
+    <div class="sub" id="asof">Loading the latest reading&hellip;</div>
+  </div>
+  <button id="theme" type="button">Theme</button>
+</header>
+<nav aria-label="Sections"><div>
+  <a href="#today">Today</a><a href="#history">History</a><a href="#pillars">Pillars</a><a href="#sentiment">Sentiment</a>
+  <a href="#technicals">Technicals</a><a href="#valuation">Valuation</a><a href="#record">Track record</a><a href="#method">Methodology</a>
+</div></nav>
+<main>
+  <div class="banner" role="note"><strong>Monitor only.</strong> The composite failed its pre-registered out-of-sample test (OOS IC +0.03); not a timing signal. Not investment advice.</div>
+  <div id="notices"></div>
+  <noscript><div class="banner crit">This page needs JavaScript. The raw reading is in <a href="data/latest.json">data/latest.json</a>.</div></noscript>
+
+  <section id="today" class="hero">
+    <div class="card gauge" id="gauge"></div>
+    <div class="card" id="status"></div>
+  </section>
+
+  <section id="overrides" class="card"></section>
+
+  <section id="history" class="card">
+    <h2>Score history against the market</h2>
+    <p class="sub">Top: price indices rebased to 100 at the start of the range, log scale. Bottom: core score, 0 to 10. Background: red when the stance was risk-off, blue when risk-on.</p>
+    <div class="bar" id="ranges" role="group" aria-label="Date range"></div>
+    <div class="legend" id="lg-px"></div>
+    <div class="chart tall"><canvas id="c-px" role="img" aria-label="S&amp;P 500, Nasdaq-100 and Russell 2000, rebased"></canvas></div>
+    <div class="chart"><canvas id="c-score" role="img" aria-label="Core score history, 0 to 10"></canvas></div>
+    <p class="src" id="src-history"></p>
+  </section>
+
+  <section id="pillars" class="card">
+    <h2>Pillars and metrics</h2>
+    <p class="sub">Scores run from 0 (risk-off) to 10 (risk-on). Only Inflation and Credit &amp; rates feed the headline; the in-sample test to 2014 dropped the other three, which are shown for information.</p>
+    <div id="pillar-table"></div>
+  </section>
+
+  <section id="sentiment" class="card">
+    <h2>Sentiment and positioning</h2>
+    <p class="sub">None of this feeds the headline score. The first table is what v3.4 computes; the second is extra context with no v3.4 score.</p>
+    <div id="sent-tables"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="sect"><h3>S&amp;P 500 speculators, net % of open interest</h3><div class="chart short"><canvas id="c-cot" role="img" aria-label="CFTC S&amp;P 500 speculator net position, five years"></canvas></div></div>
+      <div class="sect"><h3>VIX / VIX3M ratio (above 1 = inverted, near-term stress)</h3><div class="chart short"><canvas id="c-vix" role="img" aria-label="VIX to VIX3M ratio, five years"></canvas></div></div>
+    </div>
+    <p class="src" id="src-sent"></p>
+  </section>
+
+  <section id="technicals" class="card">
+    <h2>Technicals</h2>
+    <p class="sub">Not in the headline score. Each cell shows the reading and its 0 to 10 score.</p>
+    <div id="tech-table"></div>
+    <div class="legend" id="lg-tech" style="margin-top:14px"></div>
+    <div class="grid3">
+      <div class="sect"><h3>% from 200-day average</h3><div class="chart short"><canvas id="c-t2" role="img" aria-label="Percent from 200-day average, three indices"></canvas></div></div>
+      <div class="sect"><h3>12-1 month momentum, %</h3><div class="chart short"><canvas id="c-t4" role="img" aria-label="12-1 month momentum, three indices"></canvas></div></div>
+      <div class="sect"><h3>Technicals pillar score</h3><div class="chart short"><canvas id="c-tp" role="img" aria-label="Technicals pillar score"></canvas></div></div>
+    </div>
+    <p class="src" id="src-tech"></p>
+  </section>
+
+  <section id="valuation" class="card">
+    <h2>Valuation backdrop</h2>
+    <p class="sub">Long-horizon context, not a timing signal. It never enters the score.</p>
+    <div id="val-body"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="sect"><h3>Shiller CAPE since 1881</h3><div class="chart"><canvas id="c-cape" role="img" aria-label="Shiller CAPE since 1881"></canvas></div></div>
+      <div class="sect"><h3>CAPE earnings yield and the 10-year real return that followed</h3><div class="chart"><canvas id="c-ey" role="img" aria-label="Scatter of CAPE earnings yield against the next ten-year real return"></canvas></div></div>
+    </div>
+    <p class="src" id="src-val"></p>
+  </section>
+
+  <section id="changes" class="card">
+    <h2>Score changes</h2>
+    <div class="grid2">
+      <div class="sect"><h3>13-week change in the score, last 5 years</h3><div class="chart"><canvas id="c-chg" role="img" aria-label="13-week change in the core score"></canvas></div></div>
+      <div class="sect"><h3>Scored pillars, last 3 years</h3><div class="legend" id="lg-pil"></div><div class="chart"><canvas id="c-pil" role="img" aria-label="Inflation and Credit and rates pillar scores"></canvas></div></div>
+    </div>
+    <p class="src" id="src-chg"></p>
+  </section>
+
+  <section id="record" class="card">
+    <h2>What each stance has been followed by</h2>
+    <p class="sub">Forward index returns by stance. Out of sample, risk-on and risk-off weeks had almost the same S&amp;P 500 12-month hit rate (83% and 82%), one of the two required tests the score failed. Windows overlap, so the number of independent observations is far below the number of weeks.</p>
+    <div class="bar" id="fwd-filters"></div>
+    <div id="fwd-table"></div>
+    <p class="src" id="src-fwd"></p>
+  </section>
+
+  <section class="card">
+    <details id="cvh"><summary>Today against history, every series</summary><div id="cvh-table"></div></details>
+  </section>
+
+  <section id="method" class="card">
+    <h2>Methodology and validation</h2>
+    <div id="method-body"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation report - risk score v3.4</title><link rel="stylesheet" href="assets/style.css"><script src="assets/theme.js"></script></head>
+<body><main class="doc"><p><a href="./">&larr; Dashboard</a> &middot; <a href="validation_report.md">Original Markdown file</a></p>
+<h1>Validation report (v3.4-prereg-2026-12-15)</h1>
+<p>Status: <strong>VALID</strong>  |  run 2026-12-15T16:36:15+00:00  |  mode full  |  gate hash <code>ecc5dff5837f32a7836d8cb25d21c47dc0994eeb0f7e6b69775656a51e415b3e</code></p>
+<p>Selected in-sample: pillars Inflation, Credit &amp; rates; momentum False; overrides O1</p>
+<h2>Preconditions</h2>
+<ul>
+<li>alfred_vintages_used: True</li>
+<li>missing_sources: []</li>
+<li>all_sources_present: True</li>
+<li>spx_history_long_enough: True</li>
+<li>ndx_history_long_enough: True</li>
+<li>rut_history_long_enough: True</li>
+<li>oos_weeks: 572</li>
+<li>oos_weeks_enough: True</li>
+<li>max_missing_share_oos: 0.0</li>
+<li>worst_missing_metric: B1</li>
+<li>missing_share_ok: True</li>
+<li>pit_replay_ok: True</li>
+<li>all_ok: True</li>
+</ul>
+<h2>Pillars (each alone; 52-week horizon; OOS = 2015+)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Selected</th>
+<th>IS IC SPX</th>
+<th>OOS IC SPX</th>
+<th>OOS IC NDX</th>
+<th>Hit top-bottom q (pp)</th>
+<th>DD bottom-top q (pp)</th>
+<th>Worst-decile below median (%)</th>
+<th>Marginal IC</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+<th>P6</th>
+<th>PASS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inflation</td>
+<td>True</td>
+<td>+0.316</td>
+<td>+0.152</td>
+<td>+0.065</td>
+<td>+17.5</td>
+<td>-7.6</td>
+<td>+89.7</td>
+<td>+0.095</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td><strong>True</strong></td>
+</tr>
+<tr>
+<td>Growth &amp; labor</td>
+<td>False</td>
+<td>+0.211</td>
+<td>-0.658</td>
+<td>-0.598</td>
+<td>-76.3</td>
+<td>+5.9</td>
+<td>+5.2</td>
+<td>-0.409</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td><strong>False</strong></td>
+</tr>
+<tr>
+<td>Credit &amp; rates</td>
+<td>True</td>
+<td>+0.051</td>
+<td>-0.099</td>
+<td>-0.022</td>
+<td>-21.8</td>
+<td>+3.8</td>
+<td>+27.6</td>
+<td>-0.074</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td><strong>False</strong></td>
+</tr>
+<tr>
+<td>Technicals</td>
+<td>False</td>
+<td>+0.127</td>
+<td>-0.215</td>
+<td>-0.334</td>
+<td>-22.4</td>
+<td>+3.8</td>
+<td>+37.9</td>
+<td>-0.082</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td><strong>False</strong></td>
+</tr>
+<tr>
+<td>Sentiment &amp; positioning</td>
+<td>False</td>
+<td>+0.030</td>
+<td>-0.397</td>
+<td>-0.352</td>
+<td>-20.5</td>
+<td>+5.1</td>
+<td>+5.2</td>
+<td>-0.192</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td><strong>False</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Composite</h2>
+<ul>
+<li>IS IC SPX +0.366; OOS IC SPX +0.033, NDX +0.035</li>
+<li>OOS 12m hit rate risk-on +82.7% (98 wks) vs risk-off +82.4% (323 wks)</li>
+<li>OOS mean 12m forward max DD risk-off -13.9% vs risk-on -9.9%</li>
+<li>SPX test rule (50-100%): Sharpe +0.61 vs same-exposure +0.56, buy-hold +0.56, 200-day +0.56; max DD -24.3% vs same-exposure -22.6%, buy-hold -31.8%; weeks &gt;10% under water +5.1% vs +6.7%; worst-decile capture +0.46 vs +0.63</li>
+<li>NDX test rule (50-100%): Sharpe +0.80 vs same-exposure +0.74, buy-hold +0.74, 200-day +0.73; max DD -20.9% vs same-exposure -25.1%, buy-hold -35.5%; weeks &gt;10% under water +10.1% vs +11.9%; worst-decile capture +0.47 vs +0.65</li>
+<li>Tests: {'C1': True, 'C2': False, 'C3': False, 'C4': True, 'C5': True, 'C6': True, 'C7': True, 'C8': False, 'C9': True, 'C10': True}; vote tests passed 5/6 (need 4)  -&gt;  <strong>PASS = False</strong></li>
+</ul>
+<h2>Overrides, OOS (information only)</h2>
+<ul>
+<li>O1 (in use: True): active 68 wks; mean fwd 12m max DD active -11.4% vs inactive -13.4%</li>
+<li>O2 (in use: False): active 66 wks; mean fwd 12m max DD active -15.3% vs inactive -12.9%</li>
+</ul>
+<h2>Long-horizon valuation context (not in the timing score)</h2>
+<ul>
+<li>V1: IC(CAPE earnings yield, fwd 10y real return) = +0.563 (t +5.8, 1487 months, threshold 0.3) -&gt; True; OOS descriptive n/a (23 months)</li>
+<li>V2: IC(CAPE earnings yield, fwd 5y real return) = +0.419 (t +3.3, 1547 months, threshold 0.2) -&gt; True; OOS descriptive +0.665 (83 months)</li>
+<li>Context credible: <strong>True</strong></li>
+</ul>
+<h2>Decision (pre-registered mapping)</h2>
+<ul>
+<li>Regime tilt enabled: <strong>False</strong></li>
+<li>Overrides in use: ['O1']</li>
+<li>Trusted pillars: ['Inflation']</li>
+<li>Untrusted pillars in the score: ['Credit &amp; rates']</li>
+<li>Candidates for next annual version: none</li>
+<li>Valuation context credible: True</li>
+</ul>
+</main></body></html>
