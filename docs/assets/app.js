@@ -36,7 +36,7 @@ function gauge() {
     const [x, y] = pt(v, r + 24); return `<text x="${x}" y="${v % 100 ? y + 3 : cy + 14}" text-anchor="middle">${v}</text>`;
   }).join("");
   const tip = pt(h.gauge, r - 16), a = Math.PI * (1 - h.gauge / 100), bx = 5 * Math.sin(a), by = 5 * Math.cos(a), base = pt(h.gauge, 62);
-  $("gauge").innerHTML = `<h2>Macro risk gauge</h2>
+  $("gauge").innerHTML = `<h2>Macro risk gauge</h2><p class="sub">Macro backdrop for equities, from headwinds (0) to tailwinds (100). This is not a sentiment or fear-and-greed index, and a low reading is not a contrarian buy signal.</p>
     <svg viewBox="0 0 300 160" role="img" aria-label="Gauge at ${h.gauge} out of 100: ${esc(h.label)}">${arc}${ticks}
       <path d="M${tip} L${base[0] + bx} ${base[1] + by} L${base[0] - bx} ${base[1] - by} Z" fill="var(--ink)"/>
       <text class="num" x="${cx}" y="${cy - 14}" text-anchor="middle">${h.gauge.toFixed(1)}</text>

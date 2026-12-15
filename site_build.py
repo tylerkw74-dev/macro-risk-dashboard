@@ -41,7 +41,7 @@ FROZEN_SHA256 = {
     "validation_report.json": "de0dd90702e586944c3e6c0eb2327e1b757204c3cc6ca7dad5278b6569f57b79",
     "validation_report.md": "9fca4d40a26a308023215d0bf0bb9f72f1f64c9841385698c092e89cc800f112",
 }
-GAUGE_LABELS = ["Extreme fear", "Fear", "Neutral", "Greed", "Extreme greed"]     # one per v3.4 stance band
+GAUGE_LABELS = ["Strong headwinds", "Headwinds", "Neutral", "Tailwinds", "Strong tailwinds"]     # one per v3.4 stance band
 LOOKBACKS = [("Last week", 1), ("1 month ago", 4), ("3 months ago", 13), ("1 year ago", 52)]
 CHARTS = ["chart_score_vs_spx_ndx.png", "chart_score_changes.png", "chart_technicals.png"]
 INDEX_NAMES = {"SPX": "S&P 500", "NDX": "Nasdaq-100", "RUT": "Russell 2000"}

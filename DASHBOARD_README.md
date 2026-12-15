@@ -69,11 +69,11 @@ python -m http.server 8000 --directory docs   # open http://localhost:8000
 
 | Gauge | Label | v3.4 stance |
 |---|---|---|
-| 0–35 | Extreme fear | Strongly risk-off |
-| 35–45 | Fear | Risk-off lean |
+| 0–35 | Strong headwinds | Strongly risk-off |
+| 35–45 | Headwinds | Risk-off lean |
 | 45–55 | Neutral | Neutral |
-| 55–65 | Greed | Risk-on lean |
-| 65–100 | Extreme greed | Strongly risk-on |
+| 55–65 | Tailwinds | Risk-on lean |
+| 65–100 | Strong tailwinds | Strongly risk-on |
 
 The label follows the score itself. The model stance changes only when the score clears an edge by 0.3, so the two can
 differ for a few weeks; the page says so when they do.
