@@ -1,0 +1,366 @@
+{
+  "gate_version": "v3.4-prereg-2026-12-15",
+  "gate_sha256": "ecc5dff5837f32a7836d8cb25d21c47dc0994eeb0f7e6b69775656a51e415b3e",
+  "mode": "full",
+  "run_utc": "2026-12-15T16:36:15+00:00",
+  "selection": {
+    "selected_pillars": [
+      "Inflation",
+      "Credit & rates"
+    ],
+    "momentum": false,
+    "overrides": [
+      "O1"
+    ],
+    "none_selected": false
+  },
+  "pillars": {
+    "Inflation": {
+      "in_selected_set": true,
+      "IS_IC_SPX": 0.3161,
+      "OOS_IC_SPX": 0.1517,
+      "OOS_IC_NDX": 0.065,
+      "OOS_IC_mean": 0.1084,
+      "OOS_hit_spread_pp": 17.5258,
+      "OOS_dd_spread_pp": -7.5657,
+      "OOS_worst_decile_share_below_IS_median_pct": 89.6552,
+      "OOS_marginal_IC": 0.095,
+      "tests": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": true
+      },
+      "PASS": true
+    },
+    "Growth & labor": {
+      "in_selected_set": false,
+      "IS_IC_SPX": 0.2112,
+      "OOS_IC_SPX": -0.6584,
+      "OOS_IC_NDX": -0.598,
+      "OOS_IC_mean": -0.6282,
+      "OOS_hit_spread_pp": -76.2887,
+      "OOS_dd_spread_pp": 5.8535,
+      "OOS_worst_decile_share_below_IS_median_pct": 5.1724,
+      "OOS_marginal_IC": -0.4088,
+      "tests": {
+        "P1": true,
+        "P2": false,
+        "P3": false,
+        "P4": false,
+        "P5": false,
+        "P6": false
+      },
+      "PASS": false
+    },
+    "Credit & rates": {
+      "in_selected_set": true,
+      "IS_IC_SPX": 0.051,
+      "OOS_IC_SPX": -0.0993,
+      "OOS_IC_NDX": -0.0223,
+      "OOS_IC_mean": -0.0608,
+      "OOS_hit_spread_pp": -21.814,
+      "OOS_dd_spread_pp": 3.8209,
+      "OOS_worst_decile_share_below_IS_median_pct": 27.5862,
+      "OOS_marginal_IC": -0.0741,
+      "tests": {
+        "P1": true,
+        "P2": false,
+        "P3": false,
+        "P4": false,
+        "P5": false,
+        "P6": false
+      },
+      "PASS": false
+    },
+    "Technicals": {
+      "in_selected_set": false,
+      "IS_IC_SPX": 0.1267,
+      "OOS_IC_SPX": -0.2155,
+      "OOS_IC_NDX": -0.3339,
+      "OOS_IC_mean": -0.2747,
+      "OOS_hit_spread_pp": -22.4051,
+      "OOS_dd_spread_pp": 3.7935,
+      "OOS_worst_decile_share_below_IS_median_pct": 37.931,
+      "OOS_marginal_IC": -0.0817,
+      "tests": {
+        "P1": true,
+        "P2": false,
+        "P3": false,
+        "P4": false,
+        "P5": false,
+        "P6": false
+      },
+      "PASS": false
+    },
+    "Sentiment & positioning": {
+      "in_selected_set": false,
+      "IS_IC_SPX": 0.0298,
+      "OOS_IC_SPX": -0.3969,
+      "OOS_IC_NDX": -0.3518,
+      "OOS_IC_mean": -0.3744,
+      "OOS_hit_spread_pp": -20.5292,
+      "OOS_dd_spread_pp": 5.1134,
+      "OOS_worst_decile_share_below_IS_median_pct": 5.1724,
+      "OOS_marginal_IC": -0.1917,
+      "tests": {
+        "P1": false,
+        "P2": false,
+        "P3": false,
+        "P4": false,
+        "P5": false,
+        "P6": false
+      },
+      "PASS": false
+    }
+  },
+  "composite": {
+    "IS_IC_SPX": 0.3662,
+    "OOS_IC_SPX": 0.0332,
+    "OOS_IC_NDX": 0.0353,
+    "OOS_IC_mean": 0.0342,
+    "OOS_riskon_weeks": 98,
+    "OOS_riskon_hit": 82.6531,
+    "OOS_riskon_dd": -9.8982,
+    "OOS_riskoff_weeks": 323,
+    "OOS_riskoff_hit": 82.3529,
+    "OOS_riskoff_dd": -13.884,
+    "drawdown_votes": 5,
+    "rules": {
+      "SPX": {
+        "rule": {
+          "CAGR_pct": 8.5949,
+          "vol_pct": 11.0559,
+          "Sharpe": 0.6086,
+          "maxDD_pct": -24.279,
+          "underwater_pct": 74.0385,
+          "longest_underwater_weeks": 97,
+          "deep_underwater_pct": 5.1282,
+          "avg_equity_pct": 68.3293,
+          "turnover_per_yr": 0.6146,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "same_exposure": {
+          "CAGR_pct": 8.2501,
+          "vol_pct": 11.4658,
+          "Sharpe": 0.5629,
+          "maxDD_pct": -22.5688,
+          "underwater_pct": 73.0769,
+          "longest_underwater_weeks": 99,
+          "deep_underwater_pct": 6.7308,
+          "avg_equity_pct": 68.3293,
+          "turnover_per_yr": 0.0,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "buy_hold": {
+          "CAGR_pct": 10.6898,
+          "vol_pct": 16.7777,
+          "Sharpe": 0.563,
+          "maxDD_pct": -31.8103,
+          "underwater_pct": 74.8397,
+          "longest_underwater_weeks": 103,
+          "deep_underwater_pct": 14.9038,
+          "avg_equity_pct": 100.0,
+          "turnover_per_yr": 0.0,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "dma_rule": {
+          "CAGR_pct": 9.0602,
+          "vol_pct": 13.3227,
+          "Sharpe": 0.558,
+          "maxDD_pct": -22.2363,
+          "underwater_pct": 77.8846,
+          "longest_underwater_weeks": 107,
+          "deep_underwater_pct": 15.2244,
+          "avg_equity_pct": 90.3846,
+          "turnover_per_yr": 1.4583,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "sharpe_minus_same": 0.0457,
+        "maxdd_better_than_bh_pp": 7.5313,
+        "sharpe_minus_bh": 0.0456,
+        "sharpe_minus_200dma": 0.0505,
+        "maxdd_better_than_same_pp": -1.7102,
+        "deep_underwater_minus_same_pp": -1.6026,
+        "worst_decile_capture_rule": 0.462,
+        "worst_decile_capture_same": 0.6279,
+        "worst_decile_capture_minus_same": -0.1658
+      },
+      "NDX": {
+        "rule": {
+          "CAGR_pct": 12.8099,
+          "vol_pct": 13.4982,
+          "Sharpe": 0.8031,
+          "maxDD_pct": -20.8978,
+          "underwater_pct": 74.6795,
+          "longest_underwater_weeks": 87,
+          "deep_underwater_pct": 10.0962,
+          "avg_equity_pct": 68.3293,
+          "turnover_per_yr": 0.6146,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "same_exposure": {
+          "CAGR_pct": 12.1049,
+          "vol_pct": 13.9054,
+          "Sharpe": 0.7383,
+          "maxDD_pct": -25.0863,
+          "underwater_pct": 73.7179,
+          "longest_underwater_weeks": 103,
+          "deep_underwater_pct": 11.859,
+          "avg_equity_pct": 68.3293,
+          "turnover_per_yr": 0.0,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "buy_hold": {
+          "CAGR_pct": 16.2626,
+          "vol_pct": 20.3479,
+          "Sharpe": 0.7384,
+          "maxDD_pct": -35.4864,
+          "underwater_pct": 75.9615,
+          "longest_underwater_weeks": 107,
+          "deep_underwater_pct": 18.75,
+          "avg_equity_pct": 100.0,
+          "turnover_per_yr": 0.0,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "dma_rule": {
+          "CAGR_pct": 14.1358,
+          "vol_pct": 17.2205,
+          "Sharpe": 0.7311,
+          "maxDD_pct": -27.3421,
+          "underwater_pct": 78.8462,
+          "longest_underwater_weeks": 85,
+          "deep_underwater_pct": 21.4744,
+          "avg_equity_pct": 90.4647,
+          "turnover_per_yr": 1.0417,
+          "start": "2015-01-02",
+          "end": "2026-12-11"
+        },
+        "sharpe_minus_same": 0.0647,
+        "maxdd_better_than_bh_pp": 14.5886,
+        "sharpe_minus_bh": 0.0646,
+        "sharpe_minus_200dma": 0.072,
+        "maxdd_better_than_same_pp": 4.1885,
+        "deep_underwater_minus_same_pp": -1.7628,
+        "worst_decile_capture_rule": 0.4703,
+        "worst_decile_capture_same": 0.6541,
+        "worst_decile_capture_minus_same": -0.1838
+      }
+    },
+    "tests": {
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": true,
+      "C5": true,
+      "C6": true,
+      "C7": true,
+      "C8": false,
+      "C9": true,
+      "C10": true
+    },
+    "PASS": false
+  },
+  "overrides_oos": {
+    "O1": {
+      "in_use": true,
+      "active_weeks": 68,
+      "fwd_maxDD_active": -11.3696,
+      "fwd_maxDD_inactive": -13.4479
+    },
+    "O2": {
+      "in_use": false,
+      "active_weeks": 66,
+      "fwd_maxDD_active": -15.287,
+      "fwd_maxDD_inactive": -12.9287
+    }
+  },
+  "preconditions": {
+    "alfred_vintages_used": true,
+    "missing_sources": [],
+    "all_sources_present": true,
+    "spx_history_long_enough": true,
+    "ndx_history_long_enough": true,
+    "rut_history_long_enough": true,
+    "oos_weeks": 572,
+    "oos_weeks_enough": true,
+    "max_missing_share_oos": 0.0,
+    "worst_missing_metric": "B1",
+    "missing_share_ok": true,
+    "pit_replay": [
+      {
+        "date": "2016-06-03",
+        "full_run": 5.28,
+        "replay": 5.28,
+        "ok": true
+      },
+      {
+        "date": "2020-03-20",
+        "full_run": 1.74,
+        "replay": 1.74,
+        "ok": true
+      },
+      {
+        "date": "2022-10-14",
+        "full_run": 1.54,
+        "replay": 1.54,
+        "ok": true
+      },
+      {
+        "date": "2025-11-21",
+        "full_run": 3.68,
+        "replay": 3.68,
+        "ok": true
+      }
+    ],
+    "pit_replay_ok": true,
+    "all_ok": true
+  },
+  "valuation_context": {
+    "V1": {
+      "horizon_years": 10,
+      "IC_ey_vs_fwd_real": 0.5631,
+      "t_NW": 5.8401,
+      "months": 1487,
+      "threshold": 0.3,
+      "PASS": true,
+      "OOS_descriptive_IC": null,
+      "OOS_months": 23
+    },
+    "V2": {
+      "horizon_years": 5,
+      "IC_ey_vs_fwd_real": 0.4186,
+      "t_NW": 3.324,
+      "months": 1547,
+      "threshold": 0.2,
+      "PASS": true,
+      "OOS_descriptive_IC": 0.6654,
+      "OOS_months": 83
+    },
+    "credible": true
+  },
+  "status": "VALID",
+  "decision": {
+    "tilt_enabled": false,
+    "overrides_in_use": [
+      "O1"
+    ],
+    "trusted_pillars": [
+      "Inflation"
+    ],
+    "untrusted_selected_pillars": [
+      "Credit & rates"
+    ],
+    "candidates_next_version": [],
+    "valuation_context_credible": true
+  }
+}
